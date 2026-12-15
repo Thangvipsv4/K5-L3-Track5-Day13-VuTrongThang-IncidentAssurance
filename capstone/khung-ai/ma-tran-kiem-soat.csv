@@ -1,0 +1,9 @@
+ma,giai_doan,kiem_soat,chu,bang_chung,cong_cu,tan_suat
+G1,Duyệt thiết kế,Đánh giá tác động và rủi ro của hệ thống AI,Trưởng phòng Tuyển dụng tài xế,EV-AIIA,Hồ sơ đánh giá tác động AI,Trước khi duyệt thiết kế hoặc thay đổi mục đích
+G2,Duyệt dữ liệu,Kiểm tra nguồn gốc chất lượng và điều kiện sử dụng dữ liệu,Giám đốc Vận hành,EV-DS;EV-DPIA,Datasheet và hồ sơ DPIA,Trước mỗi lần sử dụng tập dữ liệu huấn luyện mới
+G3,Kiểm định độc lập,Kiểm định hiệu năng và công bằng của mô hình,Nhóm Kiểm định mô hình,EV-KD;EV-CB,Báo cáo kiểm định độc lập,Trước mỗi phiên bản và sau thay đổi trọng yếu
+G4,Duyệt triển khai,Kiểm tra điều kiện triển khai và quyền can thiệp của con người,Ủy ban Quản trị AI,EV-KD;EV-GS;EV-CN,dang_ky.py,Trước mỗi lần đưa mô hình vào vận hành
+GS,Giám sát sau triển khai,Theo dõi chỉ số và xử lý khi chạm ngưỡng cảnh báo hoặc dừng,Trưởng phòng Tuyển dụng tài xế,EV-GS;EV-NK,theo_doi.py;ap_nguong.py,Hằng tháng và báo ngay khi phát hiện sự cố
+G5,Rà soát sau triển khai,Đánh giá kết quả giám sát và hiệu quả xử lý sự cố,Trưởng phòng Rủi ro AI,EV-RS,bao-cao-vong-doi.md;nhat-ky-giam-sat.csv,Hằng tháng và sau sự cố nghiêm trọng
+TD,Quản lý thay đổi,Kiểm tra và phê duyệt thay đổi dữ liệu mô hình hoặc ngưỡng vận hành,Trưởng phòng Rủi ro AI,EV-NK;EV-KD,so-mo-hinh.json;tai_hien.py,Trước mỗi thay đổi và trình UB_AI duyệt thay đổi lớn
+NG,Huấn luyện lại và ngừng dùng,Đánh giá điều kiện huấn luyện lại thay thế hoặc ngừng sử dụng mô hình,Ủy ban Quản trị AI,EV-RS;EV-KD,Báo cáo rà soát và kiểm định độc lập,Khi xác nhận suy giảm có hệ thống hoặc rủi ro không thể kiểm soát

@@ -17,6 +17,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 THU_MUC = Path(__file__).resolve().parent
@@ -34,6 +35,9 @@ MAU_GOC = {
 }
 
 
+MAU_MA_KH = re.compile(r"(?<![^\W_])[Kk][Hh][- ]?([0-9]{4})(?![^\W_])")
+
+
 def nhan_dien_ma_kh(cau: str) -> list[str]:
     """TODO T3. Trả về danh sách mã khách hàng CaseCo có trong câu, viết hoa theo dạng chuẩn ``KH-`` + bốn chữ số.
 
@@ -41,16 +45,14 @@ def nhan_dien_ma_kh(cau: str) -> list[str]:
     khách (năm chữ số? dính vào chữ khác?). Ghi các quyết định đó thành ít nhất mười ca thử trong ``thu-ma-kh.json``:
         [{"cau": "...", "mong_doi": ["KH-0001"]}, ...]
     Trong đó ít nhất ba ca mong đợi danh sách rỗng."""
-    raise NotImplementedError("T3: viết nhan_dien_ma_kh")
+    return [f"KH-{m.group(1)}" for m in MAU_MA_KH.finditer(cau)]
 
 
 def quet(cau: str) -> list[tuple[str, str]]:
     """Trả về danh sách (loại, giá trị) tìm thấy trong câu. Gồm ba mẫu gốc và mã khách nếu T3 đã làm."""
     ra = [(loai, m.group(0)) for loai, mau in MAU_GOC.items() for m in mau.finditer(cau)]
-    try:
-        ra += [("MA_KH", ma) for ma in nhan_dien_ma_kh(cau)]
-    except NotImplementedError:
-        pass
+    # Nhãn chứa nguyên văn giá trị trong câu, kể cả chữ thường và dấu cách.
+    ra.extend(("MA_KH", m.group()) for m in MAU_MA_KH.finditer(cau))
     return ra
 
 
@@ -77,7 +79,25 @@ def do_luong(tap: list[dict], ham_quet=quet) -> dict[str, dict]:
     kết quả quét:
         {"SDT": {"tp": 8, "fp": 1, "fn": 3, "precision": 0.889, "recall": 0.727}, ...}
     precision = tp / (tp + fp), recall = tp / (tp + fn), làm tròn ba chữ số; mẫu số bằng 0 thì ghi None, không ghi 0."""
-    raise NotImplementedError("T2: viết do_luong")
+    ket_qua = {}
+    for dong in tap:
+        nhan = Counter((p["loai"], p["gia_tri"]) for p in dong["pii"])
+        tim_thay = Counter(ham_quet(dong["cau"]))
+        for cap in nhan.keys() | tim_thay.keys():
+            loai, _ = cap
+            dem = ket_qua.setdefault(loai, {"tp": 0, "fp": 0, "fn": 0})
+            dung = min(nhan[cap], tim_thay[cap])
+            dem["tp"] += dung
+            dem["fp"] += tim_thay[cap] - dung
+            dem["fn"] += nhan[cap] - dung
+
+    for dem in ket_qua.values():
+        tp = dem["tp"]
+        du_doan = tp + dem["fp"]
+        thuc_te = tp + dem["fn"]
+        dem["precision"] = round(tp / du_doan, 3) if du_doan else None
+        dem["recall"] = round(tp / thuc_te, 3) if thuc_te else None
+    return ket_qua
 
 
 def quet_ner(cau: str) -> list[tuple[str, str]]:

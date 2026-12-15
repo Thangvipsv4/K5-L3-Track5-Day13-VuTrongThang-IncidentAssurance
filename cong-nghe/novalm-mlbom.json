@@ -3,35 +3,84 @@
   "specVersion": "1.6",
   "version": 1,
   "metadata": {
-    "timestamp": "",
-    "component": {"type": "application", "name": "Trợ lý CaseCo", "version": ""}
+    "timestamp": "2026-12-15T05:27:57Z",
+    "component": {
+      "type": "application",
+      "name": "Trợ lý CaseCo",
+      "version": "KHONG_RO",
+      "bom-ref": "tro-ly-caseco"
+    }
   },
   "components": [
     {
       "type": "machine-learning-model",
       "bom-ref": "novalm",
       "name": "NovaLM",
-      "version": "",
-      "supplier": {"name": ""},
+      "version": "KHONG_RO",
+      "supplier": {
+        "name": "NovaLM"
+      },
       "modelCard": {
         "modelParameters": {
-          "approach": {"type": ""},
-          "task": "",
-          "architectureFamily": "",
+          "approach": {
+            "type": "KHONG_RO"
+          },
+          "task": "Sinh câu trả lời cho Trợ lý CaseCo qua API mô hình ngôn ngữ",
+          "architectureFamily": "KHONG_RO",
           "datasets": [],
           "inputs": [],
           "outputs": []
         },
-        "quantitativeAnalysis": {"performanceMetrics": []},
+        "quantitativeAnalysis": {
+          "performanceMetrics": []
+        },
         "considerations": {
           "users": [],
           "useCases": [],
-          "technicalLimitations": [],
+          "technicalLimitations": [
+            "Điều 7 của hợp đồng: nhà cung cấp không bảo đảm nội dung đầu ra chính xác."
+          ],
           "ethicalConsiderations": [],
           "fairnessAssessments": []
         }
-      }
+      },
+      "description": "Nguồn: du-lieu/hop-dong-mau.md, Điều 1 và Điều 7."
+    },
+    {
+      "type": "data",
+      "bom-ref": "caseco-kho",
+      "name": "Kho tri thức truy xuất",
+      "version": "KHONG_RO",
+      "description": "Tệp được trợ lý mô phỏng đọc trong scripts/_tro_ly.py.",
+      "properties": [
+        {
+          "name": "caseco:source",
+          "value": "du-lieu/kho-tri-thuc.csv"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "caseco-prompt",
+      "name": "Lời nhắc hệ thống",
+      "version": "KHONG_RO",
+      "description": "Tệp được trợ lý mô phỏng đọc trong scripts/_tro_ly.py.",
+      "properties": [
+        {
+          "name": "caseco:source",
+          "value": "du-lieu/loi-nhac.txt"
+        }
+      ]
     }
   ],
-  "dependencies": []
+  "dependencies": [
+    {
+      "ref": "tro-ly-caseco",
+      "dependsOn": [
+        "novalm",
+        "caseco-kho",
+        "caseco-prompt"
+      ]
+    }
+  ]
 }

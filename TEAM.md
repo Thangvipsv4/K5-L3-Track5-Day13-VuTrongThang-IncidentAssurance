@@ -1,7 +1,7 @@
 # TEAM · Track 5 · Day 13
 
-- **Tên nhóm**
-- **Lớp**
+- **Tên nhóm** VuTrongThang ( cá nhân )
+- **Lớp** L3-Track 5
 - **Nhóm đọc chéo gói bảo đảm của chúng tôi**
 
 ## Thành viên
@@ -10,8 +10,7 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
+| 1 | Thangvipsv4 | | | Thực hiện Lab 13, kiểm tra bằng chứng, tích hợp và trình bày Capstone. |
 
 ## Vai trong ba chu trình và Lab 13
 
@@ -19,10 +18,10 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON, Markdow
 
 | Phần | Người gõ | Người đọc | Người chạy |
 |---|---|---|---|
-| Chu trình 1 · Phân loại sự cố | | | |
-| Chu trình 2 · Hợp đồng nhà cung cấp | | | |
-| Chu trình 3 · Ba chỉ số (trước buổi) | | | |
-| Lab 13 | | | |
+| Chu trình 1 · Phân loại sự cố | Thangvipsv4 | Thangvipsv4 | Thangvipsv4 |
+| Chu trình 2 · Hợp đồng nhà cung cấp | Thangvipsv4 | Thangvipsv4 | Thangvipsv4 |
+| Chu trình 3 · Ba chỉ số (trước buổi) | Thangvipsv4 | Thangvipsv4 | Thangvipsv4 |
+| Lab 13 | Thangvipsv4 | Thangvipsv4 | Thangvipsv4 |
 
 ## Vai trong diễn tập sự cố (Lab 13)
 
@@ -36,25 +35,27 @@ Mỗi người nhận một vai và nói bằng giọng của vai đó trong c�
 | Pháp chế | Hợp đồng nhà cung cấp, rà soát mọi câu gửi ra ngoài | |
 | Truyền thông | Viết thông cáo, là người phát ngôn duy nhất | |
 
+Bài cá nhân. Phân vai diễn tập chờ thống nhất với giảng viên trước khi vào lớp.
+
 ## Vai trong bảo vệ capstone
 
 Bài trình bày 7 phút. Mỗi người nói ít nhất một phần, và hội đồng có thể hỏi bất kỳ ai về bất kỳ phần nào. Ghi đúng người sẽ nói.
 
 | Phần | Thời lượng | Ai nói |
 |---|---|---|
-| Sự cố hôm nay đã dạy gì | 1 phút | |
-| Hiện trạng và rủi ro của CaseCo | 1 phút | |
-| Framework: vai trò, chính sách, kiểm soát | 2 phút | |
-| Năm ưu tiên | 1 phút | |
-| Chi phí và chỉ số | 1 phút | |
-| Quyết định cần lãnh đạo ký | 1 phút | |
-| Ghi câu hỏi của hội đồng vào `bao-ve.md` | trong lúc hỏi đáp | |
+| Sự cố hôm nay đã dạy gì | 1 phút | Thangvipsv4 |
+| Hiện trạng và rủi ro của CaseCo | 1 phút | Thangvipsv4 |
+| Framework: vai trò, chính sách, kiểm soát | 2 phút | Thangvipsv4 |
+| Năm ưu tiên | 1 phút | Thangvipsv4 |
+| Chi phí và chỉ số | 1 phút | Thangvipsv4 |
+| Quyết định cần lãnh đạo ký | 1 phút | Thangvipsv4 |
+| Ghi câu hỏi của hội đồng vào `bao-ve.md` | trong lúc hỏi đáp | Thangvipsv4 |
 
 ## INDIVIDUAL
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
 
-### @ten-github
+### @Thangvipsv4
 
 - Việc đã làm:
 - Điều học được:

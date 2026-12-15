@@ -23,8 +23,18 @@ KHONG_RO = "KHONG_RO"
 # TODO T12: nhóm tự chọn ít nhất tám đường dẫn và trọng số (số dương, tổng đúng 100). Trường nào quan trọng hơn cho
 # một đơn vị đi thuê mô hình thì nặng hơn; ghi lý do vào ngay-13/cong-nghe.csv. Đường dẫn viết bằng dấu chấm, số là chỉ
 # mục danh sách, ví dụ "components.0.modelCard.modelParameters.task". Được thêm đường dẫn tới trường mới mà nhóm thêm.
-TRONG_SO: dict[str, float] = {}
 
+TRONG_SO: dict[str, float] = {
+    "components.0.version": 20,
+    "components.0.modelCard.modelParameters.datasets": 15,
+    "components.0.modelCard.quantitativeAnalysis.performanceMetrics": 15,
+    "components.0.supplier.name": 10,
+    "components.0.modelCard.modelParameters.task": 10,
+    "components.1.properties.0.value": 10,
+    "components.1.version": 5,
+    "components.2.properties.0.value": 10,
+    "components.2.version": 5,
+}
 
 def lay(bom, duong_dan: str):
     """Có sẵn. Lấy giá trị theo đường dẫn; không có thì trả None."""
@@ -51,7 +61,17 @@ def co_gia_tri(x) -> bool:
 def diem_day_du(bom: dict, trong_so: dict[str, float] | None = None) -> tuple[float, list[str]]:
     """TODO T12. Trả về (điểm từ 0 tới 100, danh sách đường dẫn còn thiếu theo thứ tự trọng số giảm dần).
     Điểm = tổng trọng số của các đường dẫn ``co_gia_tri``, làm tròn một chữ số. ``trong_so`` None thì dùng TRONG_SO."""
-    raise NotImplementedError("T12: viết diem_day_du")
+    if trong_so is None:
+        trong_so = TRONG_SO
+    diem = 0.0
+    thieu = []
+    for duong_dan, trong in trong_so.items():
+        if co_gia_tri(lay(bom, duong_dan)):
+            diem += trong
+        else:
+            thieu.append(duong_dan)
+    thieu.sort(key=trong_so.__getitem__, reverse=True)
+    return round(diem, 1), thieu
 
 
 def main() -> int:

@@ -1,5 +1,9 @@
 quy,viec,chu,ket_qua_do_duoc,kpi_lien_quan
-Q1,…,…,…,…
-Q2,…,…,…,…
-Q3,…,…,…,…
-Q4,…,…,…,…
+Q1,Chuẩn hóa hồ sơ chất lượng dữ liệu khách hàng và xác minh baseline,CHU_DL,"100% sự cố chất lượng dữ liệu khách hàng được ghi đủ mốc phát hiện và khoanh vùng; nghiệm thu baseline catalog bằng bản đo có ngày chốt, phạm vi, tổng số trường và số trường đủ owner, mô tả đã duyệt và phân loại dữ liệu cá nhân",Số sự cố chất lượng dữ liệu khách hàng vượt SLA
+Q1,Rà soát danh mục và lịch thẩm định hệ thống AI,RR_AI,11/11 hệ thống AI được rà soát và 0 hệ thống có lịch thẩm định quá hạn trên sổ,Số hệ thống có lịch thẩm định quá hạn trên sổ
+Q2,Chuẩn hóa quy trình phê duyệt thay đổi trợ lý,CHU_HT,100% thay đổi được duyệt đúng thẩm quyền và chạy lại kiểm thử,Tỷ lệ thay đổi trợ lý được kiểm soát
+Q2,Hoàn thiện bộ kiểm thử an toàn GenAI,AN_NINH,100% phép kiểm tấn công đáp ứng yêu cầu an toàn,Tỷ lệ phép kiểm an toàn GenAI đạt
+Q2,Rà soát hợp đồng nhà cung cấp AI,PHAP_CHE,0 điều khoản bắt buộc còn thiếu,Số điều khoản bắt buộc của nhà cung cấp còn thiếu
+Q3,Giám sát độ trôi dữ liệu và công bằng của DriverFast,RR_AI,3/3 kỳ giám sát hằng tháng có kết quả PSI và DI,PSI đầu vào DriverFast
+Q3,Tổ chức diễn tập xử lý sự cố trợ lý,CHU_HT,Ít nhất 1 cuộc diễn tập có bằng chứng khoanh vùng trong tối đa 30 phút,Thời gian khoanh vùng sự cố trợ lý mức 1
+Q4,Rà soát bằng chứng của 9 KPI và đánh giá lại mức trưởng thành,RR_AI,9/9 KPI được rà soát và 0 phát hiện rủi ro cao còn mở,Số phát hiện rủi ro cao còn mở

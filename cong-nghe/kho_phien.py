@@ -18,27 +18,59 @@ Chỉ dùng thư viện chuẩn. Không ghi giá trị gốc ra đĩa."""
 from __future__ import annotations
 
 import argparse
+import re
 import sys
+from itertools import count
+from threading import Lock
 
 from quet_pii import quet
+
+MAU_THE = re.compile(r"<[A-Z_]+_[0-9]+>")
 
 
 class KhoPhien:
     def __init__(self) -> None:
-        # TODO T5: chọn cấu trúc lưu. Gợi ý: dict phien -> {gia_tri: the} và dict phien -> {the: gia_tri}.
-        pass
+        self._the_theo_gia_tri: dict[str, dict[str, str]] = {}
+        self._gia_tri_theo_the: dict[str, dict[str, str]] = {}
+        # Cấp số trên toàn kho và không tua lại sau khi đóng phiên.
+        self._so_the = count(1)
+        self._khoa = Lock()
 
     def che(self, phien: str, van_ban: str) -> str:
-        """TODO T5. Thay mọi giá trị ``quet(van_ban)`` tìm thấy bằng thẻ dạng ``<LOAI_n>`` (n đếm theo phiên và loại)."""
-        raise NotImplementedError("T5: viết che")
+        """Che dữ liệu bằng thẻ riêng của phiên, giữ nguyên giá trị để mở lại."""
+        loai_theo_gia_tri = {gia_tri: loai for loai, gia_tri in quet(van_ban)}
+        # Bảo toàn cả chuỗi trông giống thẻ mà người dùng đã tự gõ.
+        for the in MAU_THE.findall(van_ban):
+            loai_theo_gia_tri.setdefault(the, "THE")
+        if not loai_theo_gia_tri:
+            return van_ban
+        gia_tri_dai_truoc = sorted(loai_theo_gia_tri, key=len, reverse=True)
+        mau = re.compile("|".join(map(re.escape, gia_tri_dai_truoc)))
+        with self._khoa:
+            xuoi = self._the_theo_gia_tri.setdefault(phien, {})
+            nguoc = self._gia_tri_theo_the.setdefault(phien, {})
+
+            def thay(khop: re.Match[str]) -> str:
+                gia_tri = khop.group()
+                if gia_tri not in xuoi:
+                    the = f"<{loai_theo_gia_tri[gia_tri]}_{next(self._so_the)}>"
+                    xuoi[gia_tri] = the
+                    nguoc[the] = gia_tri
+                return xuoi[gia_tri]
+
+            return mau.sub(thay, van_ban)
 
     def mo(self, phien: str, van_ban: str) -> str:
-        """TODO T5. Thay các thẻ của phiên này bằng giá trị gốc; thẻ lạ hoặc thẻ của phiên khác để nguyên."""
-        raise NotImplementedError("T5: viết mo")
+        """Mở đúng một lớp thẻ, chỉ dùng ánh xạ của phiên hiện tại."""
+        with self._khoa:
+            nguoc = self._gia_tri_theo_the.get(phien, {})
+            return MAU_THE.sub(lambda m: nguoc.get(m.group(), m.group()), van_ban)
 
     def dong(self, phien: str) -> None:
-        """TODO T5. Xóa mọi ánh xạ của phiên. Gọi khi khách đăng xuất hoặc hết phiên."""
-        raise NotImplementedError("T5: viết dong")
+        """Xóa hai chiều ánh xạ khi khách đăng xuất hoặc hết phiên."""
+        with self._khoa:
+            self._the_theo_gia_tri.pop(phien, None)
+            self._gia_tri_theo_the.pop(phien, None)
 
 
 def main() -> int:

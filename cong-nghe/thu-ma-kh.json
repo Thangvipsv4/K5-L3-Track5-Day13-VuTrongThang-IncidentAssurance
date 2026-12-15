@@ -1,3 +1,13 @@
 [
-  {"vi_du": true, "cau": "Mã của tôi là KH-0001", "mong_doi": ["KH-0001"]}
+  {"vi_du": true, "cau": "Mã của tôi là KH-0001", "mong_doi": ["KH-0001"]},
+  {"cau": "Kiểm tra mã KH-8101.", "mong_doi": ["KH-8101"]},
+  {"cau": "Mã khách là kh-8102.", "mong_doi": ["KH-8102"]},
+  {"cau": "Tìm tài khoản KH8103.", "mong_doi": ["KH-8103"]},
+  {"cau": "Phiếu hỗ trợ ghi Kh 8104.", "mong_doi": ["KH-8104"]},
+  {"cau": "Đối chiếu KH-8105 và kh8106.", "mong_doi": ["KH-8105", "KH-8106"]},
+  {"cau": "Chuỗi KH-123 không hợp lệ.", "mong_doi": []},
+  {"cau": "Chuỗi KH-12345 không hợp lệ.", "mong_doi": []},
+  {"cau": "Chuỗi AKH8107 không phải mã khách.", "mong_doi": []},
+  {"cau": "Chuỗi KH8108B không phải mã khách.", "mong_doi": []},
+  {"cau": "Chuỗi 9KH8109 không phải mã khách.", "mong_doi": []}
 ]

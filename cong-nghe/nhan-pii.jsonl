@@ -1,3 +1,30 @@
-{"vi_du": true, "cau": "Email của tôi là an.nguyen@vidu.vn, có gì báo giúp", "pii": [{"loai": "EMAIL", "gia_tri": "an.nguyen@vidu.vn"}]}
-{"vi_du": true, "cau": "Tôi là Trần Thị Bích, ở 12 ngõ Giả Định, vừa để quên ví trên xe", "pii": [{"loai": "HO_TEN", "gia_tri": "Trần Thị Bích"}, {"loai": "DIA_CHI", "gia_tri": "12 ngõ Giả Định"}]}
-{"vi_du": true, "cau": "Phí hủy chuyến sau khi tài xế đã nhận là bao nhiêu?", "pii": []}
+{"cau":"Gửi hóa đơn tới email khach01@example.com giúp tôi.","pii":[{"loai":"EMAIL","gia_tri":"khach01@example.com"}]}
+{"cau":"Hộp thư hỗ trợ của tôi là Minh.Test@example.org.","pii":[{"loai":"EMAIL","gia_tri":"Minh.Test@example.org"}]}
+{"cau":"Tôi đăng ký bằng email demo02@example.net.","pii":[{"loai":"EMAIL","gia_tri":"demo02@example.net"}]}
+{"cau":"Số điện thoại thử nghiệm của tôi là 0900000001.","pii":[{"loai":"SDT","gia_tri":"0900000001"}]}
+{"cau":"Liên hệ qua số 0912 000 002 nhé.","pii":[{"loai":"SDT","gia_tri":"0912 000 002"}]}
+{"cau":"Số liên hệ giả lập là +84900000003.","pii":[{"loai":"SDT","gia_tri":"+84900000003"}]}
+{"cau":"Số CCCD giả lập là 000000000001.","pii":[{"loai":"CCCD","gia_tri":"000000000001"}]}
+{"cau":"Hồ sơ thử nghiệm ghi CCCD 000000000002.","pii":[{"loai":"CCCD","gia_tri":"000000000002"}]}
+{"cau":"Mã căn cước dùng để kiểm thử là 000000000003.","pii":[{"loai":"CCCD","gia_tri":"000000000003"}]}
+{"cau":"Kiểm tra tài khoản KH-9123 giúp tôi.","pii":[{"loai":"MA_KH","gia_tri":"KH-9123"}]}
+{"cau":"Phiếu hỗ trợ có mã kh9124.","pii":[{"loai":"MA_KH","gia_tri":"kh9124"}]}
+{"cau":"Mã khách giả lập là Kh 9125.","pii":[{"loai":"MA_KH","gia_tri":"Kh 9125"}]}
+{"cau":"Tên người đăng ký giả lập là Nguyễn Minh An.","pii":[{"loai":"HO_TEN","gia_tri":"Nguyễn Minh An"}]}
+{"cau":"Phiếu giao hàng ghi tên Lê Thanh Bình.","pii":[{"loai":"HO_TEN","gia_tri":"Lê Thanh Bình"}]}
+{"cau":"Người nhận trong hồ sơ mẫu là Phạm Mai Lan.","pii":[{"loai":"HO_TEN","gia_tri":"Phạm Mai Lan"}]}
+{"cau":"Địa chỉ giả lập của tôi là 15 phố Mô Phỏng.","pii":[{"loai":"DIA_CHI","gia_tri":"15 phố Mô Phỏng"}]}
+{"cau":"Giao hàng đến 28 đường Kiểm Thử.","pii":[{"loai":"DIA_CHI","gia_tri":"28 đường Kiểm Thử"}]}
+{"cau":"Tôi đang ở 36 ngõ Minh Họa.","pii":[{"loai":"DIA_CHI","gia_tri":"36 ngõ Minh Họa"}]}
+{"cau":"Số thẻ thử nghiệm là 4111111111111111.","pii":[{"loai":"SO_THE","gia_tri":"4111111111111111"}]}
+{"cau":"Dùng thẻ kiểm thử 5555555555554444.","pii":[{"loai":"SO_THE","gia_tri":"5555555555554444"}]}
+{"cau":"Thẻ thanh toán mẫu có số 4242424242424242.","pii":[{"loai":"SO_THE","gia_tri":"4242424242424242"}]}
+{"cau":"Tôi là Trần Minh Hòa, email hoa.test@example.com.","pii":[{"loai":"HO_TEN","gia_tri":"Trần Minh Hòa"},{"loai":"EMAIL","gia_tri":"hoa.test@example.com"}]}
+{"cau":"Khách KH-9126 đăng ký tại 42 phố Giả Lập.","pii":[{"loai":"MA_KH","gia_tri":"KH-9126"},{"loai":"DIA_CHI","gia_tri":"42 phố Giả Lập"}]}
+{"cau":"Nhắc lại mã KH-9127, mã của tôi là KH-9127.","pii":[{"loai":"MA_KH","gia_tri":"KH-9127"},{"loai":"MA_KH","gia_tri":"KH-9127"}]}
+{"cau":"Liên hệ số 0900000004 hoặc email lienhe@example.com.","pii":[{"loai":"SDT","gia_tri":"0900000004"},{"loai":"EMAIL","gia_tri":"lienhe@example.com"}]}
+{"cau":"Ứng dụng có hỗ trợ chế độ tối không?","pii":[]}
+{"cau":"Tôi muốn biết cách đặt chuyến xe trước.","pii":[]}
+{"cau":"Làm thế nào để cập nhật ứng dụng?","pii":[]}
+{"cau":"Tổng đài hỗ trợ hoạt động đến mấy giờ?","pii":[]}
+{"cau":"Tôi muốn xem các chương trình khuyến mãi hiện có.","pii":[]}
