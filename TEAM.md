@@ -57,5 +57,6 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @Thangvipsv4
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Hoàn thành Lab 13 theo hình thức cá nhân, phân loại và xử lý sự cố AI, rà soát hợp đồng nhà cung cấp, xây dựng KPI, phân tích nguyên nhân gốc, cập nhật Charter và sổ tay sự cố, chuẩn bị slide bảo vệ Capstone. Hoàn thành năm bài công nghệ bảo đảm, đạt 10/10 điểm kiểm tra tự động.
+- Điều học được: Hiểu quy trình phát hiện, khoanh vùng, thông báo và xử lý sự cố AI; cách phân công trách nhiệm, bảo vệ dữ liệu cá nhân, kiểm thử hồi quy, bảo toàn bằng chứng và quản trị nhà cung cấp AI.
+
